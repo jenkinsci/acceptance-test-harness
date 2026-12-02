@@ -47,6 +47,7 @@ import org.jenkinsci.test.acceptance.plugins.maven.MavenModuleSet;
 import org.jenkinsci.test.acceptance.plugins.maven.MavenProjectConfig;
 import org.jenkinsci.test.acceptance.po.FreeStyleJob;
 import org.jenkinsci.test.acceptance.po.StringParameter;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.experimental.categories.Category;
 import org.jvnet.hudson.test.Issue;
@@ -121,6 +122,7 @@ public class MavenPluginTest extends AbstractJUnitTest {
     }
 
     @Test
+    @Ignore("New job page's Build Now is a GET link on Maven jobs, see jenkinsci/maven-plugin#439")
     public void set_global_maven_options() {
         MavenInstallation.installSomeMaven(jenkins);
         jenkins.configure();
