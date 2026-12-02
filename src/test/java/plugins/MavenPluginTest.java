@@ -108,6 +108,7 @@ public class MavenPluginTest extends AbstractJUnitTest {
     }
 
     @Test
+    @Ignore("New job page's Build Now is a GET link on Maven jobs, see jenkinsci/maven-plugin#439")
     public void set_maven_options() {
         MavenInstallation.installSomeMaven(jenkins);
 
@@ -164,6 +165,7 @@ public class MavenPluginTest extends AbstractJUnitTest {
     }
 
     @Test
+    @Ignore("New job page's Build Now is a GET link on Maven jobs, see jenkinsci/maven-plugin#439")
     public void build_multimodule() {
         MavenInstallation.installSomeMaven(jenkins);
 
@@ -185,6 +187,7 @@ public class MavenPluginTest extends AbstractJUnitTest {
     }
 
     @Test
+    @Ignore("New job page's Build Now is a GET link on Maven jobs, see jenkinsci/maven-plugin#439")
     @Issue({"JENKINS-20209", "JENKINS-21045"})
     public void send_mail() throws Exception {
         MavenInstallation.installSomeMaven(jenkins);
