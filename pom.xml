@@ -61,7 +61,7 @@
         <!-- upper bounds conflict -->
         <groupId>io.netty</groupId>
         <artifactId>netty-bom</artifactId>
-        <version>4.2.21.Final</version>
+        <version>4.2.22.Final</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
@@ -230,7 +230,7 @@ and
     <dependency>
       <groupId>jakarta.xml.bind</groupId>
       <artifactId>jakarta.xml.bind-api</artifactId>
-      <version>4.0.5</version>
+      <version>4.0.6</version>
     </dependency>
     <dependency>
       <groupId>junit</groupId>
@@ -344,7 +344,7 @@ and
     <dependency>
       <groupId>org.jenkins-ci.main</groupId>
       <artifactId>remoting</artifactId>
-      <version>3396.ve02b_5cde31b_2</version>
+      <version>3398.v6017b_7079644</version>
     </dependency>
     <dependency>
       <groupId>org.jenkins-ci.test</groupId>
