@@ -800,7 +800,7 @@ and
       <id>lts</id>
       <properties>
         <!--RENOVATE-LTS-->
-        <jenkins.version>2.580.3</jenkins.version>
+        <jenkins.version>2.592.1-rc38955.b_e2a_6a_94f077</jenkins.version>
       </properties>
     </profile>
   </profiles>
