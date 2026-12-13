@@ -18,6 +18,7 @@ import org.jenkinsci.test.acceptance.junit.Wait;
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.pagefactory.ByChained;
 
 /**
  * @author Kohsuke Kawaguchi
@@ -316,37 +317,17 @@ public class Build extends ContainerPageObject {
      * "More actions" overflow menu. Replaces the side panel links of the legacy Run UI.
      */
     public void clickRunAction(String displayName) {
-        WebElement action = findRunAction(displayName);
-        if (action == null) {
-            throw new NoSuchElementException("Unable to locate run action '" + displayName + "' in " + url);
-        }
-        action.click();
-    }
-
-    /**
-     * Whether this build has the given action in the new Run UI app bar or its "More actions" overflow menu.
-     */
-    public boolean hasRunAction(String displayName) {
-        return findRunAction(displayName) != null;
-    }
-
-    private WebElement findRunAction(String displayName) {
-        String inAppBar = String.format(
-                "//div[@class='app-build-bar__controls']/*[contains(@class, 'jenkins-button')][normalize-space(.)=\"%s\"]",
-                displayName);
-        WebElement action = getElement(by.xpath(inAppBar));
+        WebElement action = all(new ByChained(by.css(".app-build-bar__controls"), by.action(displayName))).stream()
+                .filter(WebElement::isDisplayed)
+                .findFirst()
+                .orElse(null);
         if (action != null) {
-            return action;
+            action.click();
+            return;
         }
-        find(by.css(".app-build-bar__controls [data-testid='app-bar-overflow-button']"))
+        find(new ByChained(by.css(".app-build-bar__controls"), by.appBarOverflowButton()))
                 .click();
-        try {
-            return find(by.xpath(
-                    "//div[contains(@class, 'jenkins-dropdown')]/*[contains(@class, 'jenkins-dropdown__item')][normalize-space(.)=\"%s\"]",
-                    displayName));
-        } catch (NoSuchElementException e) {
-            return null;
-        }
+        find(new ByChained(by.css(".jenkins-dropdown"), by.action(displayName))).click();
     }
 
     @Override
