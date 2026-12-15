@@ -776,7 +776,7 @@ public class JobDslPluginTest extends AbstractJUnitTest {
 
         if (getElement(by.href(hrefLocator)) == null) {
             // The new job page lists the link in the app bar's overflow ("More actions") menu
-            find(by.appBarOverflowButton()).click();
+            openAppBarMenu();
         }
         find(by.href(hrefLocator)).click();
         assertThat(driver, hasElement(by.link("Jenkins Job DSL Plugin")));

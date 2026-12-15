@@ -44,7 +44,6 @@ import org.jvnet.hudson.test.Issue;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
-import org.openqa.selenium.support.pagefactory.ByChained;
 
 public class FreestyleJobTest extends AbstractJUnitTest {
     @Test
@@ -115,9 +114,8 @@ public class FreestyleJobTest extends AbstractJUnitTest {
         if (legacy != null) {
             return legacy;
         }
-        job.find(by.appBarOverflowButton()).click();
         new Actions(driver)
-                .moveToElement(job.find(new ByChained(by.css(".jenkins-dropdown"), by.button("Permalinks"))))
+                .moveToElement(job.openAppBarMenu().findElement(by.action("Permalinks")))
                 .perform();
         // Submenu items link relative to the job, e.g. "lastBuild"
         return job.find(by.css(".jenkins-dropdown a[href$='lastBuild']"));
