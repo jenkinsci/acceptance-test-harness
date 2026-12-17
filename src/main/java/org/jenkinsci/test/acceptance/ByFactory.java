@@ -177,6 +177,29 @@ public class ByFactory {
                 locator);
     }
 
+    /**
+     * Matches a label element of a link or button, as side panel and menu items also contain icons, descriptions or
+     * badges.
+     */
+    private static final String ACTION_LABEL_XPATH =
+            ".//*[contains(concat(' ', normalize-space(@class), ' '), ' task-link-text ')"
+                    + " or contains(concat(' ', normalize-space(@class), ' '), ' jenkins-dropdown__item__label ')]"
+                    + "[normalize-space(.)='%1$s']";
+
+    /**
+     * Finds an action: a link or button with the given label, such as in the side panel, the app bar or the app bar's
+     * overflow ("More actions") menu.
+     */
+    public By action(String locator) {
+        return xpath(
+                ".//a[@href][@id='%1$s' or normalize-space(.)='%1$s' or @title='%1$s' or .//img[@alt='%1$s'] or "
+                        + ACTION_LABEL_XPATH
+                        + "] | .//button[@id='%1$s' or @value='%1$s' or normalize-space(.)='%1$s' or @title='%1$s' or "
+                        + ACTION_LABEL_XPATH
+                        + "]",
+                locator);
+    }
+
     public By css(String css, Object... args) {
         return By.cssSelector(String.format(css, args));
     }
