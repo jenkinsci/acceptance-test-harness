@@ -43,7 +43,7 @@ public abstract class TopLevelItem extends ContainerPageObject {
     public <T extends TopLevelItem> T renameTo(final String newName) {
         String oldName = name;
         open();
-        control(by.href(url.getPath() + "confirm-rename")).click();
+        clickAction("Rename");
         WebElement renameButton = waitFor(by.button("Rename"), 5);
         control(by.name("newName")).set(newName);
         renameButton.click();
