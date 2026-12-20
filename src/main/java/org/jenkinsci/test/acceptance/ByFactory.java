@@ -178,13 +178,6 @@ public class ByFactory {
     }
 
     /**
-     * Finds the app bar's overflow ("More actions") menu button.
-     */
-    public By appBarOverflowButton() {
-        return css("[data-testid='app-bar-overflow-button']");
-    }
-
-    /**
      * Matches a label element of a link or button, as side panel and menu items also contain icons, descriptions or
      * badges.
      */
