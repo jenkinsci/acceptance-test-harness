@@ -45,7 +45,7 @@ public class OicAuthPluginTest extends AbstractJUnitTest {
     private static final String CLIENT = "jenkins";
 
     private static final String KEYCLOAK_IMAGE =
-            "keycloak/keycloak:26.8.1@sha256:3f3c5f8e03c614774b4bd9173b88391fefa4153bfc010d8012d59ad825377332";
+            "keycloak/keycloak:26.8.3@sha256:d4b6ba7b426d96b94d4b47d631d6eaa435c86a4857785491522aec92c51bc222";
 
     private KeycloakContainer keycloak;
 
@@ -222,6 +222,9 @@ public class OicAuthPluginTest extends AbstractJUnitTest {
                 securityRealm.useConfigurationMode(OicAuthConfigurationMode.WellKnownEndpoint.class);
         configurationMode.wellKnownEndpoint.set(
                 String.format("%s/realms/%s/.well-known/openid-configuration", keycloakUrl, REALM));
+        // By default the plugin requests every scope Keycloak advertises, including ones the client may not use.
+        // microprofile-jwt provides the groups claim.
+        configurationMode.setScopesOverride("openid profile email microprofile-jwt");
         securityRealm.setLogoutFromOpenidProvider(true);
         securityRealm.setPostLogoutUrl(jenkins.url("OicLogout").toExternalForm());
         securityRealm.setUserFields(null, null, null, "groups");

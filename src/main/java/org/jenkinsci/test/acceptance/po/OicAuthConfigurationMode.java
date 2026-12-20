@@ -20,5 +20,15 @@ public abstract class OicAuthConfigurationMode extends PageAreaImpl {
         public WellKnownEndpoint(OicAuthSecurityRealm realm) {
             super(realm);
         }
+
+        /**
+         * Request only the given scopes rather than all the ones the provider supports
+         *
+         * @param scopes space separated scopes
+         */
+        public void setScopesOverride(String scopes) {
+            control("advanced-button").click();
+            control("scopesOverride").set(scopes);
+        }
     }
 }
