@@ -1,5 +1,10 @@
 {"list": [
     {
+    "id": "9.9.4",
+    "name": "Gradle 9.9.4",
+    "url": "https://services.gradle.org/distributions/gradle-9.9.4-bin.zip"
+  },
+    {
     "id": "5.0-rc-5",
     "name": "Gradle 5.0-rc-5",
     "url": "https://services.gradle.org/distributions/gradle-5.0-rc-5-bin.zip"

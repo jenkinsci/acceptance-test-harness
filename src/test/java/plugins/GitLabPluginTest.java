@@ -80,6 +80,7 @@ public class GitLabPluginTest extends AbstractJUnitTest {
 
     private static final String REPO_NAME = "testrepo";
     private static final String ANOTHER_REPO_NAME = "anotherproject";
+    private static final String GITLAB_CREDENTIAL_ID = "gitlab-personal-access-token";
     private static final String ADMIN_USERNAME = "testadmin";
     private static final String USERNAME = "testsimple";
     private static final String GROUP_NAME = "firstgroup";
@@ -202,12 +203,12 @@ public class GitLabPluginTest extends AbstractJUnitTest {
             awaitMergeRequestMergeRefViaApi(gitlabapi, project.getId(), mr.getIid());
         }
 
-        createGitLabToken(USER_TOKEN, "GitLab Personal Access Token");
+        createGitLabToken(USER_TOKEN, GITLAB_CREDENTIAL_ID);
         configureGitLabServer();
 
         // When multibranch job scans GitLab project
         final WorkflowMultiBranchJob multibranchJob = jenkins.jobs.create(WorkflowMultiBranchJob.class);
-        configureJobWithGitLabBranchSource(multibranchJob, USERNAME, REPO_NAME, "GitLab Personal Access Token");
+        configureJobWithGitLabBranchSource(multibranchJob, USERNAME, REPO_NAME, GITLAB_CREDENTIAL_ID);
         multibranchJob.save();
 
         multibranchJob.waitForBranchIndexingFinished((int) BRANCH_INDEXING_TIMEOUT.toSeconds());
@@ -266,8 +267,8 @@ public class GitLabPluginTest extends AbstractJUnitTest {
 
         // When multibranch job with tag discovery scans repository
         final WorkflowMultiBranchJob tagMultibranchJob = jenkins.jobs.create(WorkflowMultiBranchJob.class);
-        var tagBranchSource = configureJobWithGitLabBranchSource(
-                tagMultibranchJob, USERNAME, REPO_NAME, "GitLab Personal Access Token");
+        var tagBranchSource =
+                configureJobWithGitLabBranchSource(tagMultibranchJob, USERNAME, REPO_NAME, GITLAB_CREDENTIAL_ID);
         tagBranchSource.enableTagDiscovery();
         tagMultibranchJob.save();
 
@@ -322,13 +323,13 @@ public class GitLabPluginTest extends AbstractJUnitTest {
             awaitMergeRequestMergeRefViaApi(gitlabapi, project2.getId(), mr2.getIid());
         }
 
-        createGitLabToken(ADMIN_TOKEN, "GitLab Personal Access Token");
+        createGitLabToken(ADMIN_TOKEN, GITLAB_CREDENTIAL_ID);
         configureGitLabServer();
 
         // When organization folder scans GitLab group
         final GitLabOrganizationFolder organizationFolder = jenkins.jobs.create(GitLabOrganizationFolder.class);
         organizationFolder.create(GROUP_NAME);
-        organizationFolder.setCheckoutCredentials("GitLab Personal Access Token");
+        organizationFolder.setCheckoutCredentials(GITLAB_CREDENTIAL_ID);
         organizationFolder.save();
 
         organizationFolder.waitForCheckFinished(BRANCH_INDEXING_TIMEOUT);
@@ -385,7 +386,7 @@ public class GitLabPluginTest extends AbstractJUnitTest {
 
     private void configureGitLabServer() throws IOException {
         jenkins.configure();
-        new GitLabServerConfig(jenkins).configureServer(CONTAINER.getHttpUrl());
+        new GitLabServerConfig(jenkins).configureServer(CONTAINER.getHttpUrl(), GITLAB_CREDENTIAL_ID);
         jenkins.save();
     }
 

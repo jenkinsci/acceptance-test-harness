@@ -33,7 +33,7 @@ public class GradleInstallation extends ToolInstallation {
         super(context, path);
     }
 
-    public static final String DEFAULT_VERSION = "4.10.2";
+    public static final String DEFAULT_VERSION = "9.9.4";
     public static final String DEFAULT = "Gradle " + DEFAULT_VERSION;
 
     public static void installGradle(final Jenkins jenkins, final String name, final String version) {

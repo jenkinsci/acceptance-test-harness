@@ -115,11 +115,10 @@ public class ByFactory {
      *      Text, id, title, or image alt attribute of the link
      */
     public By link(String locator) {
-        return xpath(LINK_XPATH, locator);
+        return xpath(
+                ".//A[@href][@id='%1$s' or normalize-space(.)='%1$s' or @title='%1$s' or .//img[@alt='%1$s']]",
+                locator);
     }
-
-    private static final String LINK_XPATH =
-            ".//A[@href][@id='%1$s' or normalize-space(.)='%1$s' or @title='%1$s' or .//img[@alt='%1$s']]";
 
     /**
      * Link href selector.
@@ -173,11 +172,10 @@ public class ByFactory {
      * Finds a button
      */
     public By button(String locator) {
-        return xpath(BUTTON_XPATH, locator);
+        return xpath(
+                ".//input[./@type = 'submit' or ./@type = 'reset' or ./@type = 'image' or ./@type = 'button'][./@id = '%1$s' or ./@name = '%1$s' or ./@value = '%1$s' or ./@title = '%1$s'] | .//input[./@type = 'image'][./@alt = '%1$s'] | .//button[./@id = '%1$s' or ./@value = '%1$s' or normalize-space(.) = '%1$s' or ./@title = '%1$s'] | .//input[./@type = 'image'][./@alt = '%1$s']",
+                locator);
     }
-
-    private static final String BUTTON_XPATH =
-            ".//input[./@type = 'submit' or ./@type = 'reset' or ./@type = 'image' or ./@type = 'button'][./@id = '%1$s' or ./@name = '%1$s' or ./@value = '%1$s' or ./@title = '%1$s'] | .//input[./@type = 'image'][./@alt = '%1$s'] | .//button[./@id = '%1$s' or ./@value = '%1$s' or normalize-space(.) = '%1$s' or ./@title = '%1$s'] | .//input[./@type = 'image'][./@alt = '%1$s']";
 
     /**
      * Finds the app bar's overflow ("More actions") menu button.
@@ -187,10 +185,26 @@ public class ByFactory {
     }
 
     /**
-     * Finds an action: a {@link #link(String) link} or a {@link #button(String) button}.
+     * Matches a label element of a link or button, as side panel and menu items also contain icons, descriptions or
+     * badges.
+     */
+    private static final String ACTION_LABEL_XPATH =
+            ".//*[contains(concat(' ', normalize-space(@class), ' '), ' task-link-text ')"
+                    + " or contains(concat(' ', normalize-space(@class), ' '), ' jenkins-dropdown__item__label ')]"
+                    + "[normalize-space(.)='%1$s']";
+
+    /**
+     * Finds an action: a link or button with the given label, such as in the side panel, the app bar or the app bar's
+     * overflow ("More actions") menu.
      */
     public By action(String locator) {
-        return xpath(LINK_XPATH + " | " + BUTTON_XPATH, locator);
+        return xpath(
+                ".//a[@href][@id='%1$s' or normalize-space(.)='%1$s' or @title='%1$s' or .//img[@alt='%1$s'] or "
+                        + ACTION_LABEL_XPATH
+                        + "] | .//button[@id='%1$s' or @value='%1$s' or normalize-space(.)='%1$s' or @title='%1$s' or "
+                        + ACTION_LABEL_XPATH
+                        + "]",
+                locator);
     }
 
     public By css(String css, Object... args) {
