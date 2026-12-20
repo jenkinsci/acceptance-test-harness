@@ -98,16 +98,8 @@ public class Matchers {
         return new Matcher<>("contains action titled %s", displayName) {
             @Override
             public boolean matchesSafely(PageObject po) {
-                try {
-                    po.open();
-                    po.find(by.xpath(
-                                    "//div[@id='tasks']/div/span/a/span[text()='%s'] | //div[@id='tasks']/div/a[text()='%s']",
-                                    displayName, displayName))
-                            .getText();
-                    return true;
-                } catch (NoSuchElementException ignored) {
-                    return false;
-                }
+                po.open();
+                return po.findAction(displayName) != null;
             }
 
             @Override

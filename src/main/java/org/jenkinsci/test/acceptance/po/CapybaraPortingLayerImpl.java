@@ -24,6 +24,7 @@ import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebDriverException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.bidi.browsingcontext.BrowsingContext;
 import org.openqa.selenium.bidi.browsingcontext.UserPromptType;
@@ -381,6 +382,105 @@ public class CapybaraPortingLayerImpl implements CapybaraPortingLayer {
             return !we.isDisplayed();
         } catch (StaleElementReferenceException ser) {
             return true;
+        }
+    }
+
+    private static final By APP_BAR_OVERFLOW_BUTTON = By.cssSelector("[data-testid='app-bar-overflow-button']");
+
+    private static final By DROPDOWN = By.cssSelector(".jenkins-dropdown");
+
+    /**
+     * Finds the action with the given label: a visible link or button on the page (side panel or app bar), otherwise
+     * the item in the app bar's overflow ("More actions") menu.
+     *
+     * @return the link or button, or {@code null} if the page has no such action
+     */
+    @CheckForNull
+    public WebElement findAction(String label) {
+        By action = by.action(label);
+        for (WebElement element : all(action)) {
+            if (element.isDisplayed()) {
+                return element;
+            }
+        }
+        WebElement menu = openAppBarMenu();
+        if (menu == null) {
+            return null;
+        }
+        List<WebElement> items = menu.findElements(action);
+        return items.isEmpty() ? null : items.get(0);
+    }
+
+    /**
+     * Clicks the action with the given label.
+     *
+     * @throws NoSuchElementException if the page has no such action
+     * @see #findAction(String)
+     */
+    public void clickAction(String label) {
+        WebElement action = findAction(label);
+        if (action == null) {
+            throw new NoSuchElementException("Unable to locate action '" + label + "'");
+        }
+        action.click();
+    }
+
+    /**
+     * Opens the app bar's overflow ("More actions") menu and waits for its items to load.
+     * <p>
+     * Dropdowns are appended to the page body rather than to their button, so the overflow menu is told apart from
+     * any other open dropdown by being the one that appears when the button is clicked.
+     *
+     * @return the menu, or {@code null} if the page has no overflow menu or it did not load in time
+     */
+    @CheckForNull
+    public WebElement openAppBarMenu() {
+        WebElement button = getElement(APP_BAR_OVERFLOW_BUTTON);
+        if (button == null) {
+            return null;
+        }
+        if ("true".equals(button.getAttribute("aria-expanded"))) {
+            // Close the menu first, so that it is added to the page again when reopened
+            button.click();
+            try {
+                waitFor(button)
+                        .withTimeout(Duration.ofSeconds(1))
+                        .until(b -> !"true".equals(b.getAttribute("aria-expanded")));
+            } catch (TimeoutException ignored) {
+                // Reopen it anyway
+            }
+        }
+        List<WebElement> existing = all(DROPDOWN);
+        button.click();
+        try {
+            // The dropdown is only added once its items have loaded, and then always has content, even if empty
+            return waitFor()
+                    .withTimeout(Duration.ofSeconds(10))
+                    .until(() -> all(DROPDOWN).stream()
+                            .filter(menu -> !existing.contains(menu)
+                                    && !menu.findElements(By.xpath("./*")).isEmpty())
+                            .findFirst()
+                            .orElse(null));
+        } catch (TimeoutException e) {
+            return null;
+        }
+    }
+
+    /**
+     * Asks Jenkins to recompute the form element paths, e.g. after content was loaded into the page later.
+     *
+     * @return {@code false} if {@code window.recomputeFormElementPath} is unavailable
+     */
+    protected boolean recomputeFormElementPaths() {
+        try {
+            return Boolean.TRUE.equals(executeScript("""
+                            if (typeof window.recomputeFormElementPath === 'function') {
+                                window.recomputeFormElementPath();
+                                return true;
+                            }
+                            return false;"""));
+        } catch (WebDriverException e) {
+            return false;
         }
     }
 

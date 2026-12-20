@@ -1,12 +1,3 @@
-plugins {
-    id 'com.gradle.build-scan' version '1.16'
-}
-
-buildScan {
-    licenseAgreementUrl = 'https://gradle.com/terms-of-service'
-    licenseAgree = 'yes'
-}
-
 task hello {
     doLast {
         println 'Hello world!'
@@ -48,8 +39,4 @@ task jobParametersAsSystemProperties {
     doLast {
         println "System Properties: " + System.properties.getProperty('SYS_PARAM_1') + " " + System.properties.getProperty('SYS_PARAM_2')
     }
-}
-
-wrapper {
-    gradleVersion = '4.0'
 }
