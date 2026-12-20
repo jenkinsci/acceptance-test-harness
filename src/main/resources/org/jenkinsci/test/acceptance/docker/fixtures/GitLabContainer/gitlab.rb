@@ -102,6 +102,9 @@ gitaly['configuration'] = {
 }
 
 postgresql['max_connections'] = 50
+# The lock table is sized by max_locks_per_transaction * max_connections. With so few connections the default is too
+# small to load the GitLab schema in a single transaction, which fails with "out of shared memory".
+postgresql['max_locks_per_transaction'] = 1024
 postgresql['work_mem'] = '4MB'
 postgresql['shared_buffers'] = '128MB'
 postgresql['wal_buffers'] = '8MB'

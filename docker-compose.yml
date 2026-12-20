@@ -17,7 +17,7 @@ services:
       - SE_SCREEN_WIDTH=1680
     extra_hosts:
       - host.docker.internal:host-gateway
-    image: selenium/standalone-firefox:4.54.0@sha256:db659e9c8e31d2965c28de8756d2bce6f88e738d8c36e971f361857987d07d38
+    image: selenium/standalone-firefox:4.55.0@sha256:d421ca0bd99ec42f00a11bbf0a440b5427a1a1a912ab976c5f102c07453d04a6
     networks:
       - ath-network
     ports:

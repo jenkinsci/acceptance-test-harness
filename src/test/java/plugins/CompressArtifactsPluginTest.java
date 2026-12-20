@@ -46,6 +46,7 @@ import org.jenkinsci.test.acceptance.po.BatchCommandBuildStep;
 import org.jenkinsci.test.acceptance.po.Build;
 import org.jenkinsci.test.acceptance.po.FreeStyleJob;
 import org.jenkinsci.test.acceptance.po.ShellBuildStep;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.jvnet.hudson.test.Issue;
 
@@ -78,6 +79,7 @@ public class CompressArtifactsPluginTest extends AbstractJUnitTest {
     }
 
     @Test
+    @Ignore("New job page's Build Now is a GET link on Maven jobs, see jenkinsci/maven-plugin#439")
     @Issue("JENKINS-27558")
     @WithPlugins("maven-plugin")
     public void archiveMavenProject() {

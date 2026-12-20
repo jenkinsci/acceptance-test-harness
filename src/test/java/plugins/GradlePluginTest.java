@@ -50,10 +50,9 @@ public class GradlePluginTest extends AbstractJUnitTest {
     public void run_gradle_script() {
         GradleInstallation.installGradle(jenkins);
         FreeStyleJob job = jenkins.jobs.create();
-        job.copyResource(resource(GRADLE_SCRIPT), "gradle/hello.gradle");
+        job.copyResource(resource(GRADLE_SCRIPT), "gradle/build.gradle");
 
         GradleStep step = job.addBuildStep(GradleStep.class);
-        step.setFile("hello.gradle");
         step.setVersion(GradleInstallation.DEFAULT);
         step.setTasks("environmentVariables");
         step.setDir("gradle");

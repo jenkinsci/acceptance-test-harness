@@ -222,6 +222,9 @@ public class OicAuthPluginTest extends AbstractJUnitTest {
                 securityRealm.useConfigurationMode(OicAuthConfigurationMode.WellKnownEndpoint.class);
         configurationMode.wellKnownEndpoint.set(
                 String.format("%s/realms/%s/.well-known/openid-configuration", keycloakUrl, REALM));
+        // By default the plugin requests every scope Keycloak advertises, including ones the client may not use.
+        // microprofile-jwt provides the groups claim.
+        configurationMode.setScopesOverride("openid profile email microprofile-jwt");
         securityRealm.setLogoutFromOpenidProvider(true);
         securityRealm.setPostLogoutUrl(jenkins.url("OicLogout").toExternalForm());
         securityRealm.setUserFields(null, null, null, "groups");

@@ -18,10 +18,14 @@ public class GitLabServerConfig extends PageAreaImpl {
     }
 
     public void configureServer(String url) {
+        configureServer(url, "GitLab Personal Access Token");
+    }
+
+    public void configureServer(String url, String credentialId) {
         serverName.set("servername");
         serverUrl.set(url);
 
-        waitFor(by.option("GitLab Personal Access Token")).click();
+        waitFor(by.option(credentialId)).click();
 
         find(by.path("/io-jenkins-plugins-gitlabserverconfig-servers-GitLabServers/servers/validate-button"))
                 .click();
