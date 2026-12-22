@@ -33,8 +33,9 @@ public class CreateItemTest extends AbstractJUnitTest {
         fillIn(NAME_FIELD, JOB_NAME);
         blur(find(by.name(NAME_FIELD)));
 
+        // the name is checked by a request to Jenkins, so the message shows once it is answered
+        waitFor(driver, hasContent(EXISTING_NAME_MSG), 10);
         assertThat(driver, not(hasContent(NAME_NOT_EMPTY_MSG)));
-        assertThat(driver, hasContent(EXISTING_NAME_MSG));
         assertFalse(find(OK_BUTTON).isEnabled());
 
         // select type of job
