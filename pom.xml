@@ -344,7 +344,7 @@ and
     <dependency>
       <groupId>org.jenkins-ci.main</groupId>
       <artifactId>remoting</artifactId>
-      <version>3398.v6017b_7079644</version>
+      <version>3402.vb_78260a_fb_478</version>
     </dependency>
     <dependency>
       <groupId>org.jenkins-ci.test</groupId>
