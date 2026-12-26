@@ -176,7 +176,9 @@ for (int i = 0; i < splits.size(); i++) {
                           // split is run to execute and report zero tests - which fails the build. Permit the test
                           // results to be empty to break the circle: build after removal executes one empty split
                           // but not letting the build to fail will cause next build not to try those tests again.
-                          allowEmptyResults: true
+                          allowEmptyResults: true,
+                          // fill in the results of tests that ran while the agent restarted
+                          testResults: 'target/surefire-reports/TEST-*.xml'
                           ) {
                             sh "./ci.sh ${jdk} ${browser} ${jenkinsVersion}"
                           }
