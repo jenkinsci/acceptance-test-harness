@@ -163,6 +163,7 @@ public class FreestyleJobTest extends AbstractJUnitTest {
 
         assertThat(driver, Job.disabled());
 
+        // The new job page has a toggle to enable the job, the classic page has an "Enable" button
         WebElement toggle = getElement(by.id("toggle-switch-enable-disable-project"));
         if (toggle == null) {
             clickButton("Enable");
