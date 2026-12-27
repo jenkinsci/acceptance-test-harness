@@ -533,11 +533,7 @@ public class Job extends TopLevelItem {
     }
 
     public static org.hamcrest.Matcher<WebDriver> disabled() {
-        return allOf(
-                not(hasContent("Build Now")),
-                not(hasContent("Disable Project")),
-                hasContent("Enable"),
-                hasContent("This project is currently disabled"));
+        return allOf(not(hasContent("Build Now")), hasContent("This project is currently disabled"));
     }
 
     private String xCopy(final String source, final String destination) {

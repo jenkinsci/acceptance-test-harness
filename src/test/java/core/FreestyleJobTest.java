@@ -163,9 +163,15 @@ public class FreestyleJobTest extends AbstractJUnitTest {
 
         assertThat(driver, Job.disabled());
 
-        clickButton("Enable");
+        // Only the toggle is needed once the oldest tested version (including LTS) is 2.596 or newer
+        WebElement toggle = getElement(by.id("toggle-switch-enable-disable-project"));
+        if (toggle == null) {
+            clickButton("Enable");
+        } else {
+            toggle.click();
+        }
 
-        assertThat(driver, not(Job.disabled()));
+        waitFor(driver, not(Job.disabled()), 10);
     }
 
     @Test
