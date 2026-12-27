@@ -26,6 +26,7 @@ package plugins;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.equalToIgnoringCase;
+import static org.hamcrest.Matchers.is;
 import static org.jenkinsci.test.acceptance.Matchers.containsRegexp;
 import static org.jenkinsci.test.acceptance.Matchers.hasContent;
 import static org.jenkinsci.test.acceptance.Matchers.hasURL;
@@ -37,6 +38,7 @@ import static org.junit.Assert.fail;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.List;
 import org.apache.commons.io.IOUtils;
 import org.jenkinsci.test.acceptance.Matchers;
@@ -306,15 +308,19 @@ public class FolderPluginTest extends AbstractJUnitTest {
         assertThat("Item name is not displayed", driver, hasContent(itemName));
 
         if (parentItems.length > 0) {
-            String itemPath = "";
+            List<String> itemPath = new ArrayList<>();
 
             for (final TopLevelItem parentItem : parentItems) {
-                itemPath += String.format("%s/", parentItem.name);
+                itemPath.add(parentItem.name);
             }
 
-            itemPath += item.name;
+            itemPath.add(item.name);
 
-            assertThat("Complete path for item is not displayed", driver, hasContent(itemPath));
+            List<String> breadcrumbs = all(by.css("#breadcrumbs > li")).stream()
+                    .map(breadcrumb -> breadcrumb.getText().trim())
+                    .filter(breadcrumb -> !breadcrumb.isEmpty())
+                    .toList();
+            assertThat("Complete path for item is not displayed", breadcrumbs, is(itemPath));
         }
     }
 

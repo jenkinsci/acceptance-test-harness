@@ -536,7 +536,6 @@ public class Job extends TopLevelItem {
         return allOf(
                 not(hasContent("Build Now")),
                 not(hasContent("Disable Project")),
-                hasContent("Enable"),
                 hasContent("This project is currently disabled"));
     }
 

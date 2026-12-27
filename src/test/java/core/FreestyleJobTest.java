@@ -163,9 +163,14 @@ public class FreestyleJobTest extends AbstractJUnitTest {
 
         assertThat(driver, Job.disabled());
 
-        clickButton("Enable");
+        WebElement toggle = getElement(by.id("toggle-switch-enable-disable-project"));
+        if (toggle == null) {
+            clickButton("Enable");
+        } else {
+            toggle.click();
+        }
 
-        assertThat(driver, not(Job.disabled()));
+        waitFor(driver, not(Job.disabled()), 10);
     }
 
     @Test
