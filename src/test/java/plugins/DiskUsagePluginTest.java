@@ -32,10 +32,14 @@ import org.jenkinsci.test.acceptance.junit.AbstractJUnitTest;
 import org.jenkinsci.test.acceptance.junit.WithPlugins;
 import org.jenkinsci.test.acceptance.plugins.disk_usage.DiskUsage;
 import org.jenkinsci.test.acceptance.plugins.disk_usage.DiskUsageGlobalConfig;
+import org.jenkinsci.test.acceptance.po.Conditions;
 import org.jenkinsci.test.acceptance.po.FreeStyleJob;
 import org.jenkinsci.test.acceptance.po.Job;
 import org.junit.Before;
 import org.junit.Test;
+import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.WebElement;
 
 @WithPlugins("disk-usage")
 public class DiskUsagePluginTest extends AbstractJUnitTest {
@@ -60,7 +64,7 @@ public class DiskUsagePluginTest extends AbstractJUnitTest {
         showGraphOnProjectPage();
         du.reload();
 
-        job.open();
+        openDiskUsage(job);
         assertThat(driver, hasElement(by.xpath(JOB_GRAPH)));
     }
 
@@ -90,10 +94,25 @@ public class DiskUsagePluginTest extends AbstractJUnitTest {
     }
 
     private void assertReports(Job job, String workspace) {
-        job.open();
+        openDiskUsage(job);
         assertThat(driver, hasContent(Pattern.compile(workspace)));
     }
 
+    private void openDiskUsage(Job job) {
+        job.open();
+        WebElement detail = getElement(DISK_USAGE_DETAIL);
+        if (detail == null) {
+            return;
+        }
+        detail.click();
+        waitFor(driver)
+                .ignoring(NoSuchElementException.class)
+                .until(Conditions.waitForElementAnimationToFinish(by.css("dialog .disk-usage-detail")));
+    }
+
+    private static final By DISK_USAGE_DETAIL = By.xpath(
+            "//button[contains(@class, 'jenkins-details__item')][starts-with(normalize-space(.), 'Disk usage:')]");
+
     private static final String JOB_GRAPH =
-            "//img[@src='disk-usage/graph/png' or starts-with(@src, 'diskUsage/graph/png')]";
+            "//img[contains(@src, 'disk-usage/graph/png') or contains(@src, 'diskUsage/graph/png')]";
 }

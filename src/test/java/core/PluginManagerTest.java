@@ -48,12 +48,22 @@ public class PluginManagerTest extends AbstractJUnitTest {
     @WithPlugins("matrix-auth")
     public void uninstall_plugin() throws InterruptedException, ExecutionException {
         jenkins.getPluginManager().visit("installed");
-        WebElement uninstallButton = find(by.xpath(".//button[./@data-href = 'plugin/matrix-auth/doUninstall']"));
-        uninstallButton.click();
+        clickUninstall("matrix-auth");
         waitFor(by.button("Yes"));
         clickButton("Yes");
         jenkins.restart();
         jenkins.getPluginManager().visit("installed");
         assertThrows(NoSuchElementException.class, () -> find(by.url("plugin/matrix-auth")));
+    }
+
+    private void clickUninstall(String plugin) {
+        WebElement overflowButton = getElement(by.css("tr[data-plugin-id='%s'] .app-plugin-manager__overflow", plugin));
+        // TODO remove once the LTS and weekly versions under test are both 2.597 or later
+        if (overflowButton == null) {
+            find(by.css("button[data-href='plugin/%s/doUninstall']", plugin)).click();
+            return;
+        }
+        overflowButton.click();
+        waitFor(by.action("Uninstall")).click();
     }
 }
