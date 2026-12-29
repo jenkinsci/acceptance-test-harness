@@ -1,6 +1,6 @@
 # Acceptance tests for Jenkins
 
-[![Jenkins](https://ci.jenkins.io/job/Core/job/acceptance-test-harness/job/master/badge/icon)](https://ci.jenkins.io/job/Core/job/acceptance-test-harness/job/master/)
+[![Jenkins](https://ci.jenkins.io/buildStatus/icon?job=Core%2Facceptance-test-harness%2Fmaster)](https://ci.jenkins.io/job/Core/job/acceptance-test-harness/job/master/)
 [![Docker Pulls](https://img.shields.io/docker/pulls/jenkins/ath.svg)](https://hub.docker.com/r/jenkins/ath/)
 
 End to end test suite for Jenkins automation server and its plugins.
