@@ -431,7 +431,7 @@ and
     <dependency>
       <groupId>org.zeroturnaround</groupId>
       <artifactId>zt-zip</artifactId>
-      <version>1.18.3</version>
+      <version>1.18.4</version>
     </dependency>
     <!--
     testcontainers
