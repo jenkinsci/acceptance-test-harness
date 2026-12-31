@@ -874,7 +874,7 @@ public class JobDslPluginTest extends AbstractJUnitTest {
         assertThat(build.getDisplayName(), containsString("custom-name"));
 
         build.open();
-        driver.findElement(By.partialLinkText("Environment Variables")).click();
+        build.clickAction("Environment Variables");
         assertThat(driver, hasElement(by.xpath(String.format("//tr/td[contains(text(), '%s')]", "varname"))));
 
         assertThat(build.getConsole(), containsString("/tmp/custom-workspace"));

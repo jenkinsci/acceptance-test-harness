@@ -286,11 +286,27 @@ public class Build extends ContainerPageObject {
 
     public void keepForever(boolean keep) {
         open();
-        if (keep) {
-            clickButton("Keep this build forever");
+        // TODO(legacy-run-ui): keep only the new Run UI branch once the legacy Run UI is removed
+        if (usesNewRunUi()) {
+            clickAction(keep ? "Keep build forever" : "Don't keep this build forever");
         } else {
-            clickButton("Don't keep this build forever");
+            clickAction(keep ? "Keep this build forever" : "Don't keep this build forever");
         }
+        waitFor()
+                .withMessage("Build %s keepLog is %s", this, keep)
+                .until(() -> getJson().get("keepLog").asBoolean() == keep);
+    }
+
+    /**
+     * Whether the page currently shown for this build is rendered by the experimental Run UI
+     * ({@code jenkins.model.experimentalflags.NewBuildPageUserExperimentalFlag}), enabled by default since Jenkins 2.584.
+     * The caller is responsible for having opened a page of this build.
+     * <p>
+     * TODO(legacy-run-ui): remove this method, and every legacy branch tagged {@code TODO(legacy-run-ui)},
+     * once the minimum Jenkins version tested renders runs with the new Run UI only.
+     */
+    public boolean usesNewRunUi() {
+        return !all(by.css(".app-build-bar")).isEmpty();
     }
 
     @Override
@@ -319,8 +335,13 @@ public class Build extends ContainerPageObject {
         open();
 
         if (isInProgress()) {
-            WebElement stopButton = find(by.href("stop"));
-            runThenHandleDialog(stopButton::click);
+            // TODO(legacy-run-ui): keep only the new Run UI branch once the legacy Run UI is removed
+            if (usesNewRunUi()) {
+                runThenHandleDialog(() -> clickAction("Cancel"));
+            } else {
+                WebElement stopButton = find(by.href("stop"));
+                runThenHandleDialog(stopButton::click);
+            }
         }
     }
 
